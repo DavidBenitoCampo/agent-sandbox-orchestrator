@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-sandbox-orchestrator"
+version = "0.1.0"
+description = "Lightweight lifecycle orchestration for AI-agent sandboxes"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "docker>=7.0,<8.0",
+    "redis>=5.0,<7.0",
+    "rq>=1.16,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+]
+
+[project.scripts]
+sandbox-producer = "sandbox_orchestrator.producer:main"
+sandbox-consumer = "sandbox_orchestrator.consumer:main"
+sandbox-dashboard = "sandbox_orchestrator.dashboard:main"
+sandbox-sweeper = "sandbox_orchestrator.sweeper:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
